@@ -1,8 +1,8 @@
 # The data
-For my website about **space missions** during the coldwar, i kept going trough different stages for what i wanted with it. And what kind of data i need for my data visualisation. I will guide you through all of phases: 
+While working on my website focusing on space missions during the Cold War, I went through various stages to determine what I wanted and what kind of data I needed for my data visualization. Let me walk you through each phase:
 
 ## Invisioning the Bar chart
-So first i began with my most basic bar chart, just to get the hang of it. I noticed that i needed functions to help me transform the code. First all show you my data. For my first bar chart, my plan was to go with location and Launches. To get a basic overview of how many misions each country had, how many rocket theve send in this timezone.
+I started with a basic bar chart to understand the basic. It became clear that I needed functions to help transforming the code. First, my plan for the first bar chart was about showcasing the correlation between location and launches. I was focused on gaining a basic overview of the number of missions each country had particapeted in space misions and how many rockets they launched during that period.
 
 ### data example
 
@@ -21,7 +21,7 @@ So first i began with my most basic bar chart, just to get the hang of it. I not
 ```
 
 ### Functions to transform
-The first thing ive noticed, was the location names, contained too much information. I didnt need the whole string, except for the country named. So thats when i knew i had to make a function to cut the country name. Thats when i came up with this function. With help of the internet and chatgpt i gathered enough information to exactly make this function.
+First thing I noticed was that the location names contained to much information, much more than necessary. All I needed was the country name. This realization allowed me to create a function to extract the country name. Here's the function I developed after gathering information from various sources, including online research and assistance from ChatGPT:
 
 ``` Javascript
     function extractCountryName(location) {
@@ -35,7 +35,7 @@ The first thing ive noticed, was the location names, contained too much informat
     }
 ```
 
-Met deze code kan wanneer de functie "geactiveerd" word met de parameter d.location meegeven worden. Waarmee dus de gehele json word meegestuurd. Daarna checkt de code of deze d.location een string is en of dat hij komma's heeft. Als dit correct is en wat in ons geval zo is: `"Location": "LC-39A, Kennedy Space Center, Florida, United States of America",` dan word er een nieuwe array aangemaakt die locationParts heet. Dan word er een nieuwe variabele aangemaakt die er dus voor zorgt dat het de country gedeelte heeft, en dat word dus gedaan met de trim. Hij kijkt in deze nieuwe array, hoelang deze is en daarna geef ik aan dat hij bij het laatste item, deze moet trimmen. Daarna return ik de country part die dus de string van de landnaam bevat. En als de eerste voorwaarde false terug gaf dan weer gewoon de orginele location teruggestuurd.
+This function, when triggered with the parameter d.location, processes the entire JSON. It checks if d.location is a string and contains commas. In our case, for instance, "Location": "LC-39A, Kennedy Space Center, Florida, United States of America", it creates a new array named locationParts. Then, it isolates the country part within this new array using trim(). Finally, it returns the country part containing the string of the country name. If the initial condition returns false, it simply returns the original location.
 
 ``` Javascript
       missiesColdWar.forEach(item => {
@@ -44,7 +44,5 @@ Met deze code kan wanneer de functie "geactiveerd" word met de parameter d.locat
       });
 ```
 
-Voor het tellen van elke launch per land, moest ik dus door de data loopen, Waarbij dus eerst de functie word aangeroepen van het pakken de landnaam van de location string. Waarbij deze dus in een variabele word gestopt. Hierna word er een alle landnamen in de array gestopt en geteld waarbij dus als er een land nog niet voor is gekomen deze en 0 krijgt, aangezien dit bijvoorbeeld de eerste is. Maar wanneer deze er dus nog een keer voorkomt word hij er bij geteld.
-
-
+To count each launch per country, I had to iterate through the data. I invoked the function to extract the country name from the location string. Subsequently, I counted all the country names in the array. If a country hadn't appeared previously, it was initialized with 0. For subsequent occurrences, the count was incremented accordingly.
 
