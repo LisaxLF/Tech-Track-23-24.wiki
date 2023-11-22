@@ -1,7 +1,7 @@
 # The data
 For my website about **space missions** during the coldwar, i kept going trough different stages for what i wanted with it. And what kind of data i need for my data visualisation. I will guide you through all of phases: 
 
-## Bar chart
+## Invisioning the Bar chart
 So first i began with my most basic bar chart, just to get the hang of it. I noticed that i needed functions to help me transform the code. First all show you my data. For my first bar chart, my plan was to go with location and Launches. To get a basic overview of how many misions each country had, how many rocket theve send in this timezone.
 
 ### data example
