@@ -21,7 +21,7 @@ After all the practise i had with making a basic bar chart, i wanted to create s
 ```
 
 ### Functions to transform
-The first thing ive noticed, was the location names, contained too much information. I didnt need the whole string, except for the country named. So thats when i knew i had to make a function to cut the country name. Thats when i came up with this function. With help of the internet and chatgpt i gathered enough information to exactly make this function.
+For making a world map it was still relevant to get country part of the string, so i also used this function for this one. 
 
 ``` Javascript
     function extractCountryName(location) {
@@ -35,16 +35,27 @@ The first thing ive noticed, was the location names, contained too much informat
     }
 ```
 
-Met deze code kan wanneer de functie "geactiveerd" word met de parameter d.location meegeven worden. Waarmee dus de gehele json word meegestuurd. Daarna checkt de code of deze d.location een string is en of dat hij komma's heeft. Als dit correct is en wat in ons geval zo is: `"Location": "LC-39A, Kennedy Space Center, Florida, United States of America",` dan word er een nieuwe array aangemaakt die locationParts heet. Dan word er een nieuwe variabele aangemaakt die er dus voor zorgt dat het de country gedeelte heeft, en dat word dus gedaan met de trim. Hij kijkt in deze nieuwe array, hoelang deze is en daarna geef ik aan dat hij bij het laatste item, deze moet trimmen. Daarna return ik de country part die dus de string van de landnaam bevat. En als de eerste voorwaarde false terug gaf dan weer gewoon de orginele location teruggestuurd.
+> Met deze code kan wanneer de functie "geactiveerd" word met de parameter d.location meegeven worden. Waarmee dus de gehele json word meegestuurd. Daarna checkt de code of deze d.location een string is en of dat hij komma's heeft. Als dit correct is en wat in ons geval zo is: `"Location": "LC-39A, Kennedy Space Center, Florida, United States of America",` dan word er een nieuwe array aangemaakt die locationParts heet. Dan word er een nieuwe variabele aangemaakt die er dus voor zorgt dat het de country gedeelte heeft, en dat word dus gedaan met de trim. Hij kijkt in deze nieuwe array, hoelang deze is en daarna geef ik aan dat hij bij het laatste item, deze moet trimmen. Daarna return ik de country part die dus de string van de landnaam bevat. En als de eerste voorwaarde false terug gaf dan weer gewoon de orginele location teruggestuurd.
+***
+
 
 ``` Javascript
-      missiesColdWar.forEach(item => {
-        const country = extractCountryName(item.Location);
-        launchesByCountry[country] = (launchesByCountry[country] || 0) + 1;
+    function ChoosePeriodFilterMissions(startDate, endDate) {
+      // missiesColdwar-array leeg maken voor nieuwe gegevens
+      missiesColdwar = [];
+      
+      missiesData.forEach(missie => {
+        const missionDate = moment(missie.Date, "ddd MMM DD, YYYY HH:mm UTC");
+        if (missionDate.isBetween(startDate, endDate, null, '[]')) {
+          missiesColdwar.push(missie);
+        }
       });
+    }
 ```
 
-Voor het tellen van elke launch per land, moest ik dus door de data loopen, Waarbij dus eerst de functie word aangeroepen van het pakken de landnaam van de location string. Waarbij deze dus in een variabele word gestopt. Hierna word er een alle landnamen in de array gestopt en geteld waarbij dus als er een land nog niet voor is gekomen deze en 0 krijgt, aangezien dit bijvoorbeeld de eerste is. Maar wanneer deze er dus nog een keer voorkomt word hij er bij geteld.
+Because i now had different timezones for a user to change to, i needed two new functions to add for transforming data. This one is for Choosing the correct time period and changing the array for this time zone. So what is happening is the missiesColdwar is emptied for a new time period, when this function is triggerd it gets a startDate en endDate, with these dates, the array is being looped and filtered based on the missions date. For this filter i needed a extra library who could transform the dates. So the string is the orginal `const missionDate = moment(missie.Date, "ddd MMM DD, YYYY HH:mm UTC");`
+***
+
 
 
 
