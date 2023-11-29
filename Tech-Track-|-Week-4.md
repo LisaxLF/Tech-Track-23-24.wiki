@@ -1,5 +1,18 @@
 # Working on my datavisualisation
-This week was a bit different. This week we actually had to learn about GSAP, animations, keyframes and transitions. But it didnt feel right to move on to this week new information. I was still stuck on deciding what te doen. Here a litte overview what i did.
+So, this week was kind of different. We dove into GSAP, animations, keyframes, and transitions. But honestly, it didn't feel right shifting gears to new stuff this week. I was still caught up deciding what to do. Here's a rundown of what went down:
 
 ## Bar Chart
-After finishing my barchar in Codepen, it was time to for me to move on and make my own barchart with my data. That was a whole other level, i needed i way to transform data in data that was usefull and made sense for what i wanted. So the first tasks were: transforming time data with moment.js, filtering time, making functions to extract country names, building a function to count how many lauch for each country. I explained these in 
+
+### Data
+Once I finished my bar chart on Codepen, it was time to level up and create my own chart using my data. That was a whole new game. I had to figure out how to turn raw data into something useful that fit what I wanted. So, my first tasks were transforming time data with moment.js, filtering time, creating functions to pull out country names, and building one to count launches for each country. I explained all this in the "transforming data" section.
+
+It took up a ton of time—gathering info on new terms, trimming, splitting. But eventually, I got some data organized into different arrays and objects. These functions, arrays, and objects taught me some key terms for the bigger project. But for now, it was time to focus on the actual visualization.
+
+### Data visualisation
+Getting down to visualizing the data was where I hit a wall. With CodePen, I had easy data to handle, but now, with my transformed data, things got trickier. It was a real challenge for my skills. After digging around for guides, tutorials, anything helpful on creating d3 vis, I finally got an idea of what I needed to do to make it happen.
+
+## Results
+Here's what I ended up with:
+
+<img width="800" alt="image" src="https://github.com/LisaxLF/Tech-Track-23-24/assets/112825800/171c308e-63cf-46ae-a690-5c537ea790ad">
+ 
