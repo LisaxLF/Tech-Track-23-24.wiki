@@ -35,26 +35,43 @@ For making a world map it was still relevant to get country part of the string, 
     }
 ```
 
-> Met deze code kan wanneer de functie "geactiveerd" word met de parameter d.location meegeven worden. Waarmee dus de gehele json word meegestuurd. Daarna checkt de code of deze d.location een string is en of dat hij komma's heeft. Als dit correct is en wat in ons geval zo is: `"Location": "LC-39A, Kennedy Space Center, Florida, United States of America",` dan word er een nieuwe array aangemaakt die locationParts heet. Dan word er een nieuwe variabele aangemaakt die er dus voor zorgt dat het de country gedeelte heeft, en dat word dus gedaan met de trim. Hij kijkt in deze nieuwe array, hoelang deze is en daarna geef ik aan dat hij bij het laatste item, deze moet trimmen. Daarna return ik de country part die dus de string van de landnaam bevat. En als de eerste voorwaarde false terug gaf dan weer gewoon de orginele location teruggestuurd.
-***
+This code takes a piece of information called d.location. If this information is a text and contains commas (like "LC-39A, Kennedy Space Center, Florida, United States of America"), it does something. It breaks this text into parts and grabs just the country name part from it. But if the information isn't in the expected format, it simply gives back the original information.
 
 
 ``` Javascript
-    function ChoosePeriodFilterMissions(startDate, endDate) {
-      // missiesColdwar-array leeg maken voor nieuwe gegevens
-      missiesColdwar = [];
-      
-      missiesData.forEach(missie => {
-        const missionDate = moment(missie.Date, "ddd MMM DD, YYYY HH:mm UTC");
-        if (missionDate.isBetween(startDate, endDate, null, '[]')) {
-          missiesColdwar.push(missie);
-        }
-      });
+function ChoosePeriodFilterMissions(startDate, endDate) {
+  missiesColdwar = [];
+
+  missiesData.forEach(missie => {
+    const missionDate = moment(missie.Date, "ddd MMM DD, YYYY HH:mm UTC");
+    if (
+      (missionDate.isBetween(startDate, endDate, null, '[]')) || // Dit controleert de periode tussen startDate en endDate
+      (missionDate.isSameOrAfter(startDate) && missionDate.isSameOrBefore(endDate)) // Dit controleert of de datum binnen de opgegeven periode ligt
+    ) {
+      missiesColdwar.push(missie);
     }
+  });
+}
 ```
 
 Because i now had different timezones for a user to change to, i needed two new functions to add for transforming data. This one is for Choosing the correct time period and changing the array for this time zone. So what is happening is the missiesColdwar is emptied for a new time period, when this function is triggerd it gets a startDate en endDate, with these dates, the array is being looped and filtered based on the missions date. For this filter i needed a extra library who could transform the dates. So the string is the orginal `const missionDate = moment(missie.Date, "ddd MMM DD, YYYY HH:mm UTC");`
 ***
+
+``` Javascript
+function ChangeCountLaunchesPeriods() {
+  lanceringenPerLand = {};
+
+  missiesColdwar.forEach(missie => {
+    const landNaam = extractCountryName(missie.Location);
+    if (landNaam) {
+      lanceringenPerLand[landNaam] = (lanceringenPerLand[landNaam] || 0) + 1;
+    }
+  });
+
+  return lanceringenPerLand;
+}
+```
+This function called ChangeCountLaunchesPeriods starts with an empty list. It goes through each mission in the missiesColdwar group. For every mission, it figures out the country's name using a function called extractCountryName() based on where the mission took place. If it finds a valid country name, it keeps track of the number of launches for that country. It counts how many times a country appears in the missions and stores this information. Finally, the function gives back a list showing how many launches each country had.
 
 
 
